@@ -697,7 +697,8 @@
         return;
       }
       bgLayers.forEach(({ slide, bg }) => {
-        const shift = shiftFor(slide.getBoundingClientRect(), BG_FACTOR);
+        const factor = parseFloat(bg.dataset.parallaxFactor ?? BG_FACTOR);
+        const shift = shiftFor(slide.getBoundingClientRect(), factor);
         bg.style.transform = `translateY(${shift}px)`;
       });
       photoLayers.forEach(({ photo, slide, base, factor }) => {
