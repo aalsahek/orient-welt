@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Orient Welt | About Us</title>
     <meta name="description" content="Learn about Orient Welt, a Hamburg-based international food trading company.">
-    <link rel="stylesheet" href="css/style.css?v=39">
-    <script src="js/translations.js" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=63">
+    <script src="js/translations.js?v=2" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
     <script src="js/product-wall.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" defer></script>
-    <script src="js/main.js" defer></script>
+    <script src="js/main.js?v=43" defer></script>
   </head>
   <body data-page="about">
     <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
@@ -96,9 +96,15 @@
 
         <section class="story-slide story-slide-2" aria-label="من الميناء إلى بابكم">
           <div class="story-slide-bg" aria-hidden="true"></div>
-          <div class="story-slide-title story-slide-title-end" dir="rtl" lang="ar">
-            <h2>رحلة موثوقة من الشرق إلى أوروبا</h2>
+          <div class="story-slide-title story-slide-title-end journey-copy" dir="rtl" lang="ar">
+            <h2>رحلة موثوقة من <span class="about-story-brand">الشرق</span> إلى <span class="about-story-brand">أوروبا</span></h2>
+            <span class="ow-divider" aria-hidden="true"></span>
             <p>نتابع كل شحنة خطوة بخطوة، من التحميل في الميناء وحتى التسليم في أوروبا، بلوجستيات دقيقة وشراكات شحن موثوقة.</p>
+            <ol class="journey-steps">
+              <li><span class="map-address-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 4v16"/><path d="M8 7h8"/><circle cx="12" cy="4" r="1.5"/><path d="M5 13a7 7 0 0 0 14 0"/><path d="M3 13h4M17 13h4"/></svg></span><span>التحميل في الميناء</span></li>
+              <li><span class="map-address-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 16l2 4h14l2-4z"/><path d="M5 16v-5h14v5"/><path d="M9 11V7h6v4"/><path d="M12 7V4"/></svg></span><span>الشحن البحري</span></li>
+              <li><span class="map-address-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M1 6h13v10H1z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg></span><span>التسليم في أوروبا</span></li>
+            </ol>
           </div>
         </section>
 
@@ -114,14 +120,14 @@
           </div>
         </section>
 
-        <section class="map-section contact-map-section">
-          <div class="contact-map-heading" dir="rtl" lang="ar">
-            <h2>من قلب الشرق إلى قلب أوروبا... ومنها إلى العالم</h2>
-          </div>
-          <div class="cta-strip about-cta">
-            <div class="cta-actions" dir="rtl" lang="ar">
-              <a class="btn btn-light" href="products.html">المنتجات</a>
-              <a class="btn btn-light-outline" href="contact.html">اتصل بنا</a>
+        <section class="map-section contact-map-section about-closing">
+          <div class="about-closing-card" dir="rtl" lang="ar">
+            <h2>من قلب <span class="about-story-brand">الشرق</span> إلى قلب <span class="about-story-brand">أوروبا</span>… ومنها إلى <span class="about-story-brand">العالم</span></h2>
+            <span class="ow-divider" aria-hidden="true"></span>
+            <p class="about-story-mission">صنفٌ تبحثون عنه؟ تشكيلةٌ تخططون لها؟ لنتحدث.</p>
+            <div class="about-closing-actions">
+              <a class="btn about-closing-primary" href="products.html">تصفّحوا منتجاتنا</a>
+              <a class="btn about-closing-secondary" href="contact.html">تواصلوا معنا</a>
             </div>
           </div>
         </section>
