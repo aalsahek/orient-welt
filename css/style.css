@@ -2860,20 +2860,24 @@ body[data-page="contact"] .contact-command-heading h2 {
   fill: var(--color-white);
   stroke: none;
 }
-body[data-page="about"] .contact-command-heading p {
+body[data-page="about"] .contact-command-heading p,
+body[data-page="contact"] .contact-command-heading p {
   max-width: 800px;
   font-size: clamp(2rem, 3.2vw, 2.4rem);
 }
 /* Border-trace animation (reference: CodePen /Rplus/pen/abPLGx), reusing the
    same aboutDuoBorderTrace keyframes defined for the Orient/Welt panel. */
-body[data-page="about"] .contact-command-heading {
+body[data-page="about"] .contact-command-heading,
+body[data-page="contact"] .contact-command-heading {
   position: relative;
   isolation: isolate;
   padding: clamp(28px, 4vw, 48px) clamp(28px, 6vw, 72px);
   border-radius: 28px;
 }
 body[data-page="about"] .contact-command-heading::before,
-body[data-page="about"] .contact-command-heading::after {
+body[data-page="contact"] .contact-command-heading::before,
+body[data-page="about"] .contact-command-heading::after,
+body[data-page="contact"] .contact-command-heading::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -2883,7 +2887,8 @@ body[data-page="about"] .contact-command-heading::after {
   box-shadow: inset 0 0 0 2px var(--color-green);
   animation: aboutDuoBorderTrace 6s linear infinite;
 }
-body[data-page="about"] .contact-command-heading::after {
+body[data-page="about"] .contact-command-heading::after,
+body[data-page="contact"] .contact-command-heading::after {
   box-shadow: inset 0 0 0 2px var(--color-blue);
   animation-delay: -3s;
 }
@@ -2895,7 +2900,9 @@ body[data-page="about"] .contact-command-heading::after {
 }
 @media (prefers-reduced-motion: reduce) {
   body[data-page="about"] .contact-command-heading::before,
-  body[data-page="about"] .contact-command-heading::after {
+body[data-page="contact"] .contact-command-heading::before,
+  body[data-page="about"] .contact-command-heading::after,
+body[data-page="contact"] .contact-command-heading::after {
     animation: none;
     clip-path: none;
   }
@@ -3518,7 +3525,8 @@ input:focus, textarea:focus, button:focus-visible, a:focus-visible { outline: 3p
   font-weight: 900;
   font-family: "Helvetica Neue LT Arabic", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
-body[data-page="about"] .contact-map-heading h2 {
+body[data-page="about"] .contact-map-heading h2,
+body[data-page="contact"] .contact-map-heading h2 {
   color: #ffffff;
   font-size: clamp(.75rem, 4vw, 3.2rem);
   white-space: nowrap;
@@ -4227,7 +4235,6 @@ body[data-page="about"]::before {
 }
 
 body[data-page="home"],
-body[data-page="contact"],
 body[data-page="products"] {
   --page-background:
     linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
@@ -4235,7 +4242,6 @@ body[data-page="products"] {
     radial-gradient(circle at 50% 55%, var(--color-gold) 0%, var(--color-green) 24%, #0d4d70 60%);
 }
 body[data-page="home"]::before,
-body[data-page="contact"]::before,
 body[data-page="products"]::before {
   background: var(--page-background);
   filter: none;
@@ -4276,7 +4282,6 @@ body[data-page="about"] .content-parallax-panel::before {
 }
 
 body[data-page="home"] .content-parallax-panel,
-body[data-page="contact"] .content-parallax-panel,
 body[data-page="products"] .content-parallax-panel {
   background: transparent;
   backdrop-filter: none;
@@ -4285,7 +4290,6 @@ body[data-page="products"] .content-parallax-panel {
 }
 
 body[data-page="home"] .content-parallax-panel::before,
-body[data-page="contact"] .content-parallax-panel::before,
 body[data-page="products"] .content-parallax-panel::before {
   background: transparent;
 }
@@ -4374,4 +4378,80 @@ body[data-page="home"] .site-footer .socials a {
   box-shadow:
     0 6px 16px rgba(0, 0, 0, 0.28),
     inset 0 1px 1px rgba(255, 255, 255, 0.18);
+}
+
+/* Contact page in the Orient Welt page style: warm photo sections, cream and gold type. */
+body[data-page="contact"] .content-parallax-panel > .contact-people-section {
+  background: #1b130b url("../assets/images/contact/team.jpg") center/cover no-repeat;
+}
+.contact-people-section .about-why-copy { width: min(620px, 92%); }
+.contact-person {
+  padding: 18px 0;
+  border-top: 1px solid rgba(247, 190, 73, .35);
+}
+.contact-person h3 {
+  margin: 0;
+  color: #f5ede1;
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  font-weight: 700;
+}
+.contact-person-role {
+  margin: 4px 0 10px;
+  color: var(--color-gold);
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-weight: 700;
+}
+.contact-person-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+.contact-person-links a,
+.contact-reach strong {
+  color: rgba(245, 237, 225, .9);
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+.contact-person-links a:hover,
+.contact-reach:hover strong { color: var(--color-gold); }
+.contact-reach-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 28px);
+  width: min(calc(100% - 28px), 1080px);
+  margin: 0 auto;
+}
+.contact-reach {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: clamp(24px, 3vw, 36px) 20px;
+  border: 1px solid rgba(247, 190, 73, .28);
+  border-radius: 24px;
+  background: rgba(10, 8, 4, .45);
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+  text-align: center;
+  text-decoration: none;
+  transition: transform .3s ease, border-color .3s ease;
+}
+.contact-reach:hover { transform: translateY(-4px); border-color: var(--color-gold); }
+.contact-reach:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 4px; }
+.contact-reach-icon svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.contact-reach-label {
+  color: #f5ede1;
+  font-size: clamp(1.35rem, 2vw, 1.6rem);
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .contact-reach-grid { grid-template-columns: 1fr; }
+  .contact-people-section { height: auto; min-height: 100vh; }
 }
